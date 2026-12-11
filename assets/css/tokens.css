@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Design tokens: fonts, colours and the two themes.
+   Every colour on the site comes from here. light-dark() picks the first value
+   in the light theme and the second in the dark theme; the active theme is set
+   by `color-scheme` (system setting, or the visitor's choice via data-theme).
+   ========================================================================== */
+
+/* Self-hosted fonts (SIL Open Font License, see assets/fonts/). No requests to Google. */
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Typography: two typefaces only */
+  --font-head: "Jost", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Surfaces and text */
+  --bg:        light-dark(#f6f8fb, #0b1424);
+  --surface:   light-dark(#ffffff, #111f36);
+  --surface-2: light-dark(#eef2f7, #172a47);
+  --text:      light-dark(#26324a, #dde6f2);
+  --heading:   light-dark(#16263f, #ffffff);
+  --muted:     light-dark(#56637a, #a3b3c9);
+  --line:      light-dark(#dbe2ec, #243a5c);
+  --link:      light-dark(#2f5478, #9cc0ea);
+  --focus:     light-dark(#2f5478, #9cc0ea);
+
+  /* Sky: Alpine night (dark) and dawn (light), from the logo gradient */
+  --sky-top:     light-dark(#22406a, #050b17);
+  --sky-mid:     light-dark(#44678f, #16263f);
+  --sky-horizon: light-dark(#d9a98f, #2f5478);
+  --star:        light-dark(rgb(255 255 255 / .55), #ffffff);
+  --on-sky:       #ffffff;
+  --on-sky-muted: light-dark(#f1f5fa, #c3d1e3);
+  --on-sky-hover: rgb(255 255 255 / .06);
+  --on-sky-shadow: 0 2px 24px rgb(5 11 23 / .35);
+
+  /* Area colours: --*-ink for text on page surfaces (WCAG AA), --*-glow for use on the sky */
+  --run-ink:        light-dark(#0f766e, #2dd4bf);
+  --grow-ink:       light-dark(#a14a06, #fbbf24);
+  --transform-ink:  light-dark(#6d28d9, #b9a2fb);
+  --run-glow:       #5eead4;
+  --grow-glow:      #fcd34d;
+  --transform-glow: #c4b5fd;
+
+  /* Shape and rhythm */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --header-h: 64px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* Any element (or its descendants) tagged with data-area gets --area and --area-glow. */
+/* Fallback for browsers without light-dark() (before Safari 17.5 / Chrome 123):
+   they get the light theme. Keep these in step with the light values above. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: #f6f8fb; --surface: #ffffff; --surface-2: #eef2f7;
+    --text: #26324a; --heading: #16263f; --muted: #56637a; --line: #dbe2ec;
+    --link: #2f5478; --focus: #2f5478;
+    --sky-top: #22406a; --sky-mid: #44678f; --sky-horizon: #d9a98f;
+    --star: rgb(255 255 255 / .55); --on-sky-muted: #f1f5fa;
+    --run-ink: #0f766e; --grow-ink: #a14a06; --transform-ink: #6d28d9;
+  }
+}
+
+[data-area="run"]       { --area: var(--run-ink);       --area-glow: var(--run-glow); }
+[data-area="grow"]      { --area: var(--grow-ink);      --area-glow: var(--grow-glow); }
+[data-area="transform"] { --area: var(--transform-ink); --area-glow: var(--transform-glow); }

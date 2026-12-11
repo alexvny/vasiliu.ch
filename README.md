@@ -2,45 +2,56 @@
 
 Personal website of Alexandru Vasiliu, Domain Architect PLM & CAD. Served by GitHub Pages from the `main` branch at https://vasiliu.ch.
 
+The site tells one story, **Run · Grow · Transform**: a night-sky overview with three clickable constellations, each opening its own view.
+
 ## Design principles
 
-- **Plain HTML and CSS, no build step, no JavaScript.** What is in the repository is exactly what is served. Nothing to install, nothing to keep patched.
-- **No third-party requests.** Fonts and images are hosted with the site. No cookies, no analytics, no tracking.
-- **Accessible by default.** Semantic landmarks (`header`, `nav`, `main`, labelled `section`s, `footer`), skip link, visible keyboard focus, reduced-motion support, WCAG AA contrast. Checked with axe-core.
-- **One source of truth for the brand.** Colours and fonts are CSS custom properties at the top of `assets/styles.css`.
+- **No build step, no framework, no dependencies.** HTML, CSS and small vanilla ES modules. What is in the repository is exactly what is served; nothing to install or keep patched.
+- **Progressive enhancement.** Without JavaScript (or if a script fails) every section is readable as one long page. JavaScript only adds the views, the map selection, the before/after switch, the theme switch and the starfield.
+- **Accessible.** Semantic landmarks, skip link, visible keyboard focus, focus moved to the new view's heading, WCAG AA contrast in both themes, all motion off under "reduce motion". Checked with html-validate and axe-core.
+- **Private.** Fonts and images are self-hosted. No cookies, no analytics. The only stored value is the theme choice (`localStorage` key `theme`).
+- **One source of truth for the brand.** All colours live in `assets/css/tokens.css`.
 
 ## Structure
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The page: hero, about me, experience, contact |
-| `404.html` | Page shown by GitHub Pages for any unknown URL |
-| `assets/styles.css` | All styling; brand tokens in `:root` |
-| `assets/fonts/` | Jost (headings) and Inter (body), variable WOFF2, SIL Open Font License (`OFL-*.txt`) |
-| `assets/img/av-mark.svg` | AV ridge logo (stroke 5) |
-| `assets/img/og-image.png` | Preview image when the link is shared (LinkedIn, Teams) |
-| `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png` | Browser and phone icons (stroke 10) |
-| `CNAME` | Custom domain for GitHub Pages |
-| `.nojekyll` | Tells GitHub Pages to serve files as they are |
+| `index.html` | All content: overview (hero, About me, Contact) and the Run, Grow, Transform views |
+| `404.html` | Page shown by GitHub Pages for unknown URLs |
+| `assets/css/tokens.css` | Fonts, colours for both themes (`light-dark()`), area colours |
+| `assets/css/base.css` | Reset, typography, header, footer, page modes |
+| `assets/css/hero.css` | Sky, name, artefacts, ridge horizon, view transitions |
+| `assets/css/views.css` | Domain map, before/after, portfolio lanes, phases, project cards |
+| `assets/js/boot.js` | Runs in `<head>`: applies the saved theme before first paint |
+| `assets/js/main.js` | Starts each feature independently (a failure in one does not stop the others) |
+| `assets/js/router.js` | Shows the overview or one view, based on the URL hash |
+| `assets/js/theme.js` | Light/dark switch, remembered per visitor |
+| `assets/js/sky.js` | Starfield canvas (twinkles only when motion is allowed and the hero is visible) |
+| `assets/js/domain-map.js` | Explorable map in the Run view |
+| `assets/js/compare.js` | Before/after switch in the Grow view |
+| `assets/js/hash.js`, `motion.js` | Small shared helpers |
+| `assets/fonts/` | Jost (headings) and Inter (body), SIL Open Font License |
+| `assets/img/` | AV logo mark (stroke 5) and social preview image |
+| `favicon*`, `apple-touch-icon.png` | Browser and phone icons (stroke 10) |
+| `CNAME`, `.nojekyll` | GitHub Pages: custom domain, serve files as they are |
 
-Paths in `index.html` are relative so the page also works in a local preview; `404.html` uses absolute paths because it is served at any depth.
+## Conventions
 
-## Editing
+- `data-home` marks overview sections; `data-view` marks a view. The router shows one or the other.
+- A hash that names a view, or any element inside it (`#run`, `#run-erp`), opens that view. Every other hash shows the overview. Ids inside a view start with the view's id.
+- `data-area="run|grow|transform"` gives an element and its children the area colour as `--area` (text) and `--area-glow` (on the sky).
+- Constellation emblems are `<symbol>`s at the top of `<body>`, reused with `<use>`.
+- Comments starting with `EDIT:` in `index.html` mark placeholder text to replace.
 
-1. Edit `index.html` (on GitHub: open the file, click the pencil icon).
-2. Commit to a branch and open a pull request, or commit directly to `main` for small text changes.
-3. GitHub Pages publishes `main` within a minute or two.
+### Adding a view
 
-### Adding the LinkedIn link later
+1. Add a `<section class="view" id="…" data-view data-area="…">` with a heading marked `data-view-heading tabindex="-1"`.
+2. Link to it from the header nav and, if wanted, add an artefact in the hero.
+3. For a new area colour, add `--…-ink` / `--…-glow` tokens and a `[data-area="…"]` rule in `tokens.css`.
 
-Add the button next to "Get in touch" in the hero and the link next to the email in Contact:
+## Editing text
 
-```html
-<a class="btn btn-ghost" href="https://www.linkedin.com/in/YOUR-ID/" rel="me">LinkedIn</a>   <!-- hero -->
-<a href="https://www.linkedin.com/in/YOUR-ID/" rel="me">LinkedIn</a>                          <!-- contact -->
-```
-
-Brand changes (colours, spacing, fonts) go in the `:root` block of `assets/styles.css`, not in individual rules.
+Edit `index.html` (on GitHub: open the file and click the pencil icon), commit on a branch and open a pull request, or commit directly to `main` for small changes. GitHub Pages publishes `main` within a minute or two.
 
 ## Checks before merging
 
@@ -48,6 +59,8 @@ Brand changes (colours, spacing, fonts) go in the `:root` block of `assets/style
 npx html-validate index.html 404.html   # HTML validity
 python3 -m http.server 8000             # local preview at http://localhost:8000
 ```
+
+Check both themes, a phone width, and the page with JavaScript turned off.
 
 ## Hosting
 

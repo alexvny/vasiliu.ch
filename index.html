@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alexandru Vasiliu · Domain Architect PLM &amp; CAD</title>
-  <meta name="description" content="Alexandru Vasiliu, Domain Architect PLM &amp; CAD, Ticino, Switzerland.">
+  <meta name="description" content="Alexandru Vasiliu, Domain Architect PLM &amp; CAD in Ticino, Switzerland. I keep the domain running today, improve how it works, and shape what comes next.">
   <meta name="author" content="Alexandru Vasiliu">
   <link rel="canonical" href="https://vasiliu.ch/">
 
   <!-- Social preview (LinkedIn, Teams, WhatsApp) -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Alexandru Vasiliu · Domain Architect PLM &amp; CAD">
-  <meta property="og:description" content="Domain Architect PLM &amp; CAD, Ticino, Switzerland.">
+  <meta property="og:description" content="I keep the domain running today, improve how it works, and shape what comes next.">
   <meta property="og:url" content="https://vasiliu.ch/">
   <meta property="og:image" content="https://vasiliu.ch/assets/img/og-image.png">
 
@@ -21,70 +21,344 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#16263f">
 
+  <!-- Runs before first paint: applies the saved theme and marks JavaScript as available. -->
+  <script src="assets/js/boot.js"></script>
+
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/views.css">
+
+  <!-- Progressive enhancement: without this module every section is still readable as one long page. -->
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
+  <!-- Constellation emblems, defined once and reused by the artefacts and the view headers. -->
+  <svg class="symbols" aria-hidden="true" focusable="false">
+    <symbol id="emblem-run" viewBox="0 0 64 64">
+      <path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" opacity=".75"/>
+      <g fill="currentColor"><circle cx="32" cy="10" r="3"/><circle cx="51" cy="21" r="2.4"/><circle cx="51" cy="43" r="2.6"/><circle cx="32" cy="54" r="3"/><circle cx="13" cy="43" r="2.4"/><circle cx="13" cy="21" r="2.6"/></g>
+    </symbol>
+    <symbol id="emblem-grow" viewBox="0 0 64 64">
+      <path d="M8 52 L22 44 L30 48 L42 30 L50 32 L56 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+      <g fill="currentColor"><circle cx="8" cy="52" r="2.4"/><circle cx="22" cy="44" r="2.6"/><circle cx="30" cy="48" r="2.2"/><circle cx="42" cy="30" r="2.8"/><circle cx="50" cy="32" r="2.2"/><circle cx="56" cy="12" r="3.4"/></g>
+    </symbol>
+    <symbol id="emblem-transform" viewBox="0 0 64 64">
+      <path d="M10 46 L24 22 L36 40 L48 14 M36 40 L54 50 M24 22 L48 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+      <g fill="currentColor"><circle cx="10" cy="46" r="2.4"/><circle cx="24" cy="22" r="2.8"/><circle cx="36" cy="40" r="2.6"/><circle cx="48" cy="14" r="3.4"/><circle cx="54" cy="50" r="2.2"/></g>
+    </symbol>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#main" aria-label="Alexandru Vasiliu, home">
-        <img src="assets/img/av-mark.svg" alt="" width="36" height="36">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Alexandru Vasiliu, back to start">
+        <img src="assets/img/av-mark.svg" alt="" width="34" height="34">
         <span>Alexandru Vasiliu</span>
       </a>
-      <nav aria-label="Sections">
-        <a href="#about">About me</a>
-        <a href="#experience">Experience</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#run" data-area="run">Run</a>
+        <a href="#grow" data-area="grow">Grow</a>
+        <a href="#transform" data-area="transform">Transform</a>
         <a href="#contact">Contact</a>
       </nav>
+      <!-- Shown by theme.js; without JavaScript the theme follows the system setting. -->
+      <button class="theme-toggle" type="button" data-theme-toggle hidden>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-name">
+
+    <!-- ============ HOME ============ -->
+    <section class="hero" id="top" data-home aria-labelledby="hero-name">
+      <canvas class="sky" data-sky aria-hidden="true"></canvas>
       <div class="wrap hero-inner">
-        <img class="hero-mark" src="assets/img/av-mark.svg" alt="" width="96" height="96">
-        <p class="eyebrow">Ticino, Switzerland</p>
         <h1 id="hero-name">Alexandru Vasiliu</h1>
-        <p class="title">Domain Architect PLM &amp; CAD</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="mailto:alexandru@vasiliu.ch">Get in touch</a>
-        </div>
+        <p class="hero-role">Domain Architect PLM &amp; CAD</p>
+        <p class="hero-tagline">I keep the domain running today, improve how it works, and shape what comes next.</p>
+
+        <nav class="artefacts" id="explore" aria-label="Explore what I do">
+          <a class="artefact" href="#run" data-area="run">
+            <svg class="artefact-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem-run"/></svg>
+            <span class="artefact-name">Run</span>
+            <span class="artefact-hint">Keep it reliable</span>
+          </a>
+          <a class="artefact" href="#grow" data-area="grow">
+            <svg class="artefact-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem-grow"/></svg>
+            <span class="artefact-name">Grow</span>
+            <span class="artefact-hint">Improve what's there</span>
+          </a>
+          <a class="artefact" href="#transform" data-area="transform">
+            <svg class="artefact-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem-transform"/></svg>
+            <span class="artefact-name">Transform</span>
+            <span class="artefact-hint">Shape what's next</span>
+          </a>
+        </nav>
       </div>
+
+      <!-- The horizon is the AV ridge line from the logo. -->
+      <svg class="ridge" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ridge-fill" d="M0 34 L8 34 L30 6 L48 34 L60 19 L71 34 L82 19 L92 27 L100 22 L100 40 L0 40 Z"/>
+        <path class="ridge-line" d="M0 34 L8 34 L30 6 L48 34 L60 19 L71 34 L82 19 L92 27 L100 22"/>
+      </svg>
     </section>
 
-    <!-- ABOUT ME: write your own text here, one <p> per paragraph -->
-    <section class="section" id="about" aria-labelledby="about-title">
+    <section class="section about" id="about" data-home aria-labelledby="about-title">
       <div class="wrap narrow">
         <h2 id="about-title">About me</h2>
-        <p>I'm Alexandru Vasiliu, based in Ticino, Switzerland.</p>
+        <p class="lead">
+          As a Domain Architect, I connect business processes with the applications, data and services
+          that support them. My role goes beyond designing solutions: I help keep services reliable,
+          decide which improvements to prioritize, and turn the domain roadmap into projects that teams
+          can deliver and support.
+        </p>
+        <ul class="area-summary">
+          <li data-area="run"><a href="#run"><strong>Run</strong> Keep applications and services reliable</a></li>
+          <li data-area="grow"><a href="#grow"><strong>Grow</strong> Upgrade and extend what's already in place</a></li>
+          <li data-area="transform"><a href="#transform"><strong>Transform</strong> Design and deliver what comes next</a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- EXPERIENCE: write your own text here, one <p> per paragraph -->
-    <section class="section alt" id="experience" aria-labelledby="experience-title">
-      <div class="wrap narrow">
-        <h2 id="experience-title">Experience</h2>
-        <p class="muted">More to follow.</p>
+    <!-- ============ RUN ============ -->
+    <section class="view" id="run" data-view data-area="run" aria-labelledby="run-title">
+      <div class="wrap">
+        <a class="back-link" href="#explore">Back to overview</a>
+        <header class="view-header">
+          <svg class="view-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem-run"/></svg>
+          <p class="eyebrow">01 · Run</p>
+          <h2 id="run-title" data-view-heading tabindex="-1">Keep applications and services reliable</h2>
+          <p class="lead">
+            I look after the health of the applications and services in my domain. That means coordinating
+            support and releases, managing dependencies, and looking beyond individual incidents to address
+            recurring problems. I pay attention to where issues actually show up for users: a broken
+            integration, unclear ownership, or a manual workaround that has become part of the process.
+          </p>
+        </header>
+
+        <div class="domain-map" data-domain-map>
+          <h3 class="block-title">The domain I look after</h3>
+          <p class="block-hint">Select a part of the map to see what I take care of.</p>
+          <div class="map-canvas">
+            <svg class="map-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="50" y1="50" x2="50" y2="13"/><line x1="50" y1="50" x2="83" y2="38"/>
+              <line x1="50" y1="50" x2="72" y2="86"/><line x1="50" y1="50" x2="28" y2="86"/>
+              <line x1="50" y1="50" x2="18" y2="38"/>
+            </svg>
+            <ul class="map-nodes">
+              <li style="--x: 50; --y: 50"><a class="map-node is-hub" href="#run-integration" data-node aria-controls="run-details">Integration</a></li>
+              <li style="--x: 50; --y: 13"><a class="map-node" href="#run-erp" data-node aria-controls="run-details">ERP</a></li>
+              <li style="--x: 83; --y: 38"><a class="map-node" href="#run-plm" data-node aria-controls="run-details">PLM</a></li>
+              <li style="--x: 72; --y: 86"><a class="map-node" href="#run-cad" data-node aria-controls="run-details">CAD</a></li>
+              <li style="--x: 28; --y: 86"><a class="map-node" href="#run-documents" data-node aria-controls="run-details">Documents</a></li>
+              <li style="--x: 18; --y: 38"><a class="map-node" href="#run-configuration" data-node aria-controls="run-details">Configuration</a></li>
+            </ul>
+          </div>
+          <!-- EDIT: generic descriptions written as placeholders; adjust to your own words. -->
+          <div class="map-details" id="run-details" aria-live="polite">
+            <article class="map-detail" id="run-integration">
+              <h4>Integration</h4>
+              <p>The interfaces that connect everything else. Most problems users notice show up here first, so I treat integrations as services in their own right, with clear owners and monitoring.</p>
+            </article>
+            <article class="map-detail" id="run-erp">
+              <h4>ERP</h4>
+              <p>The core business system for materials, bills of materials and changes. I look after how engineering data reaches it and how changes flow through it.</p>
+            </article>
+            <article class="map-detail" id="run-plm">
+              <h4>Product lifecycle management</h4>
+              <p>Product data, structures and lifecycle states. I look after releases, authorizations and the rules that keep product data consistent.</p>
+            </article>
+            <article class="map-detail" id="run-cad">
+              <h4>CAD</h4>
+              <p>The design tools and their data management. I look after versions, the engineering workplace and the connection to product data.</p>
+            </article>
+            <article class="map-detail" id="run-documents">
+              <h4>Document management</h4>
+              <p>Drawings, specifications and approvals. I look after storage, versioning, release status and access.</p>
+            </article>
+            <article class="map-detail" id="run-configuration">
+              <h4>Product configuration</h4>
+              <p>Variants and configuration rules used in sales and engineering. I look after how the rules are maintained and kept in step with product data.</p>
+            </article>
+          </div>
+        </div>
+
+        <nav class="view-pager" aria-label="Run: more areas">
+          <a href="#explore">Overview</a>
+          <a href="#grow" data-area="grow">Next: Grow</a>
+        </nav>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
+    <!-- ============ GROW ============ -->
+    <section class="view" id="grow" data-view data-area="grow" aria-labelledby="grow-title">
+      <div class="wrap">
+        <a class="back-link" href="#explore">Back to overview</a>
+        <header class="view-header">
+          <svg class="view-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem-grow"/></svg>
+          <p class="eyebrow">02 · Grow</p>
+          <h2 id="grow-title" data-view-heading tabindex="-1">Upgrade and extend what's already in place</h2>
+          <p class="lead">
+            Growing the domain means upgrading the whole portfolio I manage. It started with my part in the
+            ERP transformation and continues across every application connected to it, extending what they
+            can do wherever that removes manual work.
+          </p>
+          <p>
+            I work with business and IT teams to understand where processes slow down, where data is entered
+            twice, and where existing tools could do more. From a portfolio perspective, I help decide what to
+            improve now, what can wait, and what is no longer worth maintaining. Those trade-offs shape a
+            roadmap that reflects both business needs and delivery capacity.
+          </p>
+        </header>
+
+        <!-- EDIT: example process, replace with a real (anonymised) one. -->
+        <div class="compare" data-compare>
+          <h3 class="block-title">Before and after: an engineering change</h3>
+          <div class="segmented" role="group" aria-label="Show process" data-compare-controls hidden>
+            <button type="button" data-compare-show="before" aria-pressed="true">Before</button>
+            <button type="button" data-compare-show="after" aria-pressed="false">After</button>
+          </div>
+          <div class="compare-panels">
+            <div class="compare-panel compare-before">
+              <h4>Before</h4>
+              <ol class="steps">
+                <li>Change requested by email</li>
+                <li>Designer updates CAD and exports a parts list</li>
+                <li>Parts list typed again into ERP</li>
+                <li>Status tracked in a spreadsheet</li>
+                <li>Production hears about the change late</li>
+              </ol>
+            </div>
+            <div class="compare-panel compare-after">
+              <h4>After</h4>
+              <ol class="steps">
+                <li>Change raised in one system, with a clear owner</li>
+                <li>Designer updates CAD; the structure transfers automatically</li>
+                <li>ERP receives the change, no typing again</li>
+                <li>Status visible to everyone involved</li>
+                <li>Production plans with the released change</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT: example portfolio decisions, replace with your own. -->
+        <div class="portfolio">
+          <h3 class="block-title">Deciding what to improve</h3>
+          <div class="lanes">
+            <div class="lane">
+              <h4>Now</h4>
+              <ul><li>Align applications with the new ERP</li><li>Upgrade CAD data management</li></ul>
+            </div>
+            <div class="lane">
+              <h4>Next</h4>
+              <ul><li>Extend document workflows</li><li>Link configuration rules to product data</li></ul>
+            </div>
+            <div class="lane">
+              <h4>Later</h4>
+              <ul><li>Consolidate engineering reporting</li></ul>
+            </div>
+            <div class="lane lane-retire">
+              <h4>Retire</h4>
+              <ul><li>Local custom tools replaced by standard functions</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <nav class="view-pager" aria-label="Grow: more areas">
+          <a href="#run" data-area="run">Previous: Run</a>
+          <a href="#transform" data-area="transform">Next: Transform</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ TRANSFORM ============ -->
+    <section class="view" id="transform" data-view data-area="transform" aria-labelledby="transform-title">
+      <div class="wrap">
+        <a class="back-link" href="#explore">Back to overview</a>
+        <header class="view-header">
+          <svg class="view-emblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem-transform"/></svg>
+          <p class="eyebrow">03 · Transform</p>
+          <h2 id="transform-title" data-view-heading tabindex="-1">Design and deliver what comes next</h2>
+          <p class="lead">
+            I define how future processes, applications, data and integrations should fit together. I turn
+            that direction into projects with clear scope, decisions, dependencies and milestones. I stay
+            involved through rollout and the handover to support, because a solution isn't finished just
+            because it's live.
+          </p>
+        </header>
+
+        <ol class="phases" aria-label="How a new implementation runs">
+          <li>Architecture</li>
+          <li>Scope &amp; decisions</li>
+          <li>Delivery</li>
+          <li>Rollout</li>
+          <li>Handover to support</li>
+        </ol>
+
+        <!-- EDIT: example projects (anonymised placeholders), replace with your own. -->
+        <h3 class="block-title">Selected implementations</h3>
+        <div class="projects">
+          <details class="project">
+            <summary>
+              <span class="project-title">Connecting engineering to ERP</span>
+              <span class="tags"><span>PLM</span><span>ERP</span><span>Integration</span></span>
+            </summary>
+            <dl>
+              <dt>Problem</dt><dd>Engineering structures were typed into ERP by hand, causing errors and delays.</dd>
+              <dt>My role</dt><dd>Defined the target integration and data ownership, aligned business and vendor decisions, and steered delivery through rollout.</dd>
+              <dt>Outcome</dt><dd>Released structures transfer automatically; manual re-entry is gone.</dd>
+            </dl>
+          </details>
+          <details class="project">
+            <summary>
+              <span class="project-title">Introducing product configuration</span>
+              <span class="tags"><span>Configuration</span><span>ERP</span></span>
+            </summary>
+            <dl>
+              <dt>Problem</dt><dd>Variants lived in spreadsheets kept by a few experts.</dd>
+              <dt>My role</dt><dd>Shaped the capability and architecture, and ran the project from design to handover.</dd>
+              <dt>Outcome</dt><dd>Configuration rules are maintained once and reused in sales and engineering.</dd>
+            </dl>
+          </details>
+          <details class="project">
+            <summary>
+              <span class="project-title">One platform for engineering documents</span>
+              <span class="tags"><span>Documents</span><span>CAD</span></span>
+            </summary>
+            <dl>
+              <dt>Problem</dt><dd>Drawings sat in several local systems with unclear release status.</dd>
+              <dt>My role</dt><dd>Defined the target platform and migration approach, and led rollout and handover to support.</dd>
+              <dt>Outcome</dt><dd>One place with a clear release status; the local systems were retired.</dd>
+            </dl>
+          </details>
+        </div>
+
+        <nav class="view-pager" aria-label="Transform: more areas">
+          <a href="#grow" data-area="grow">Previous: Grow</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" data-home aria-labelledby="contact-title">
       <div class="wrap narrow center">
         <h2 id="contact-title">Contact</h2>
-        <p class="contact-links">
-          <a href="mailto:alexandru@vasiliu.ch">alexandru@vasiliu.ch</a>
-        </p>
+        <p>The easiest way to reach me is by email.</p>
+        <p class="contact-email"><a href="mailto:contact@vasiliu.ch">contact@vasiliu.ch</a></p>
         <p class="muted">Ticino, Switzerland</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="wrap">
       <p>© 2026 Alexandru Vasiliu · No cookies, no tracking.</p>
     </div>

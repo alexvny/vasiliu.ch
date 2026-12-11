@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Hero: night (or dawn) sky, name, and the three artefacts Run · Grow · Transform.
+   The starfield canvas is optional decoration; the gradient alone works without it.
+   ========================================================================== */
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: min(calc(100svh - var(--header-h)), 860px);
+  display: grid; align-items: center;
+  padding: clamp(56px, 9vw, 96px) 0 clamp(120px, 16vw, 190px);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 68%, var(--sky-horizon) 100%);
+  color: var(--on-sky);
+  text-align: center;
+}
+
+.sky {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
+  color: var(--star); /* sky.js reads this colour, so stars follow the theme */
+  pointer-events: none;
+}
+
+.hero h1 {
+  color: var(--on-sky);
+  font-size: clamp(2.5rem, 8vw, 4.6rem);
+  letter-spacing: -.01em;
+  margin-bottom: .1em;
+  text-shadow: var(--on-sky-shadow);
+}
+.hero-role {
+  font-family: var(--font-head); font-size: clamp(1.15rem, 3vw, 1.6rem);
+  color: var(--on-sky-muted); margin-bottom: 1.1em;
+}
+.hero-tagline {
+  max-width: 34em; margin: 0 auto clamp(36px, 6vw, 56px);
+  color: var(--on-sky); font-size: clamp(1rem, 2.2vw, 1.15rem);
+}
+
+/* ---------- Artefacts ---------- */
+.artefacts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 40px);
+  max-width: 720px; margin-inline: auto;
+}
+.artefact {
+  display: grid; justify-items: center; align-content: start; gap: 4px;
+  padding: 14px 6px 16px; border-radius: var(--radius);
+  color: var(--on-sky); text-decoration: none;
+  transition: transform .35s var(--ease), background-color .35s;
+}
+.artefact:hover { background: var(--on-sky-hover); transform: translateY(-4px); }
+
+.artefact-emblem,
+.view-emblem { overflow: visible; }
+.artefact-emblem {
+  color: var(--area-glow); /* the <symbol> paints with currentColor */
+  width: clamp(64px, 16vw, 104px); height: auto; margin-bottom: 8px;
+  filter: drop-shadow(0 0 6px var(--area-glow)) drop-shadow(0 0 18px color-mix(in srgb, var(--area-glow) 55%, transparent));
+  transition: filter .35s, transform .35s var(--ease);
+}
+.artefact:hover .artefact-emblem,
+.artefact:focus-visible .artefact-emblem {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px var(--area-glow)) drop-shadow(0 0 30px var(--area-glow));
+}
+.artefact-name { font-family: var(--font-head); font-weight: 500; font-size: clamp(1.1rem, 3.2vw, 1.45rem); }
+.artefact-hint { font-size: clamp(.78rem, 2vw, .92rem); color: var(--on-sky-muted); }
+
+/* A slow "breathing" glow invites a click. Off when the visitor prefers less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .artefact-emblem { animation: breathe 5s ease-in-out infinite; }
+  .artefact:nth-child(2) .artefact-emblem { animation-delay: -1.6s; }
+  .artefact:nth-child(3) .artefact-emblem { animation-delay: -3.2s; }
+  @keyframes breathe { 50% { opacity: .78; } }
+}
+
+/* ---------- Horizon: the AV ridge line ---------- */
+.ridge {
+  position: absolute; left: 0; right: 0; bottom: -1px; z-index: -1;
+  width: 100%; height: clamp(90px, 15vw, 180px);
+}
+.ridge-fill { fill: var(--bg); }
+.ridge-line {
+  fill: none; stroke: var(--on-sky); stroke-opacity: .7; stroke-width: 2;
+  stroke-linejoin: round; stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Zoom into an area (View Transitions API, where supported) ----------
+   The clicked artefact's emblem morphs into the emblem at the top of its view. */
+.artefact[data-area="run"] .artefact-emblem,             #run .view-emblem       { view-transition-name: emblem-run; }
+.artefact[data-area="grow"] .artefact-emblem,            #grow .view-emblem      { view-transition-name: emblem-grow; }
+.artefact[data-area="transform"] .artefact-emblem,       #transform .view-emblem { view-transition-name: emblem-transform; }
+
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation: .35s var(--ease) both fade-out; }
+::view-transition-new(root) { animation: .45s var(--ease) both zoom-in; }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes zoom-in  { from { opacity: 0; transform: scale(.97); } }

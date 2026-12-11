@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Base: reset, typography, layout, header, footer, page modes.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: calc(var(--header-h) + 16px); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s, color .3s;
+}
+
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: var(--link); text-underline-offset: .18em; }
+button { font: inherit; color: inherit; }
+
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 500; color: var(--heading); line-height: 1.2; margin: 0 0 .5em; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
+p  { margin: 0 0 1em; }
+
+.wrap   { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.narrow { max-width: 760px; }
+.center { text-align: center; }
+.muted  { color: var(--muted); }
+.lead   { font-size: 1.15rem; }
+
+/* ---------- Accessibility ---------- */
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 50;
+  padding: 10px 16px; border-radius: var(--radius-sm);
+  background: var(--heading); color: var(--bg); text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Headings receive focus from the router so screen readers announce the new view; no ring for that. */
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 30;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; gap: 20px; height: var(--header-h); }
+.brand {
+  display: flex; align-items: center; gap: 10px; margin-right: auto;
+  color: var(--heading); text-decoration: none;
+  font-family: var(--font-head); font-weight: 500; font-size: 1.1rem;
+}
+.brand img { flex: none; border-radius: 9px; }
+
+.site-nav { display: flex; gap: 22px; }
+.site-nav a {
+  position: relative; padding: 6px 0;
+  color: var(--text); text-decoration: none; font-size: .95rem;
+}
+.site-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--area, var(--link)); border-radius: 2px;
+  transform: scaleX(0); transition: transform .25s var(--ease);
+}
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+.theme-toggle {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface); cursor: pointer;
+}
+.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-toggle[data-current="dark"]  .icon-moon,
+.theme-toggle[data-current="light"] .icon-sun { display: none; }
+.theme-toggle[hidden] { display: none; }
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(64px, 10vw, 104px) 0; }
+
+.about .lead { margin-bottom: 1.6em; }
+.area-summary { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.area-summary a {
+  display: flex; gap: 14px; align-items: baseline; padding: 14px 18px;
+  border: 1px solid var(--line); border-left: 4px solid var(--area); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); text-decoration: none;
+  transition: transform .2s var(--ease), border-color .2s;
+}
+.area-summary a:hover { transform: translateX(4px); border-color: var(--area); }
+.area-summary strong { min-width: 6.5em; font-family: var(--font-head); font-weight: 500; color: var(--area); }
+
+.contact { background: var(--surface-2); }
+.contact-email { font-size: 1.25rem; }
+
+.site-footer { padding: 28px 0; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); text-align: center; }
+.site-footer p { margin: 0; }
+
+/* ---------- Page modes (set by router.js) ----------
+   Until the router has started (no JavaScript, or a script failed) nothing below applies
+   and the page is one long, readable document. Once it runs, overview and views take turns. */
+[data-router="ready"] [data-view]:not(.is-active) { display: none; }
+[data-router="ready"][data-mode="view"] [data-home] { display: none; }
+
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- 404 page ---------- */
+.not-found-mark { margin: 0 auto 24px; border-radius: 16px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 680px) {
+  .brand span { display: none; }
+  .header-inner { gap: 14px; }
+  .site-nav { gap: 14px; }
+  .site-nav a { font-size: .9rem; }
+  .area-summary a { flex-direction: column; gap: 2px; }
+}
+
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 24px); }
+  .header-inner, .site-nav { gap: 10px; }
+  .site-nav a { font-size: .84rem; }
+  .theme-toggle { width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

@@ -7,13 +7,13 @@ Personal website of Alexandru Vasiliu, Domain Architect PLM & CAD. Served by Git
 - **Plain HTML and CSS, no build step, no JavaScript.** What is in the repository is exactly what is served. Nothing to install, nothing to keep patched.
 - **No third-party requests.** Fonts and images are hosted with the site. No cookies, no analytics, no tracking.
 - **Accessible by default.** Semantic landmarks (`header`, `nav`, `main`, labelled `section`s, `footer`), skip link, visible keyboard focus, reduced-motion support, WCAG AA contrast. Checked with axe-core.
-- **One source of truth for the brand.** Colours, fonts and radii are CSS custom properties at the top of `assets/styles.css`.
+- **One source of truth for the brand.** Colours and fonts are CSS custom properties at the top of `assets/styles.css`.
 
 ## Structure
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The page: hero, about, what I do, expertise, contact |
+| `index.html` | The page: hero, about me, experience, contact |
 | `404.html` | Page shown by GitHub Pages for any unknown URL |
 | `assets/styles.css` | All styling; brand tokens in `:root` |
 | `assets/fonts/` | Jost (headings) and Inter (body), variable WOFF2, SIL Open Font License (`OFL-*.txt`) |

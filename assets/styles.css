@@ -41,7 +41,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.65;
   color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased;
@@ -58,6 +59,15 @@ p { margin: 0 0 1em; }
 .narrow { max-width: 760px; }
 .center { text-align: center; }
 .muted { color: var(--muted); }
+
+/* Accessibility helpers */
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 20;
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.hero :focus-visible { outline-color: #fff; }
 
 /* Navigation */
 .nav {
@@ -111,6 +121,10 @@ p { margin: 0 0 1em; }
 .footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: .88rem; color: var(--muted); text-align: center; }
 .footer p { margin: 0; }
 
+/* 404 page */
+.not-found-mark { margin: 0 auto 24px; border-radius: 16px; }
+
+/* Small screens */
 @media (max-width: 640px) {
   .nav nav { gap: 16px; }
   .brand span { display: none; }

@@ -15,21 +15,23 @@
   <meta property="og:url" content="https://vasiliu.ch/">
   <meta property="og:image" content="https://vasiliu.ch/assets/img/og-image.png">
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#16263f">
 
-  <link rel="preload" href="/assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="Alexandru Vasiliu, home">
-        <img src="/assets/img/av-mark.svg" alt="" width="36" height="36">
+      <a class="brand" href="#main" aria-label="Alexandru Vasiliu, home">
+        <img src="assets/img/av-mark.svg" alt="" width="36" height="36">
         <span>Alexandru Vasiliu</span>
       </a>
       <nav aria-label="Sections">
@@ -40,13 +42,13 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-name">
       <div class="wrap hero-inner">
-        <img class="hero-mark" src="/assets/img/av-mark.svg" alt="AV logo" width="96" height="96">
+        <img class="hero-mark" src="assets/img/av-mark.svg" alt="" width="96" height="96">
         <p class="eyebrow">Ticino, Switzerland</p>
-        <h1>Alexandru Vasiliu</h1>
+        <h1 id="hero-name">Alexandru Vasiliu</h1>
         <p class="title">Domain Architect PLM &amp; CAD</p>
         <p class="lead">
           I shape how products are engineered, changed and documented, from business process
@@ -56,15 +58,15 @@
         <div class="cta">
           <a class="btn btn-primary" href="mailto:alexandru@vasiliu.ch">Get in touch</a>
           <!-- TODO: replace with the real LinkedIn profile URL -->
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/REPLACE-ME/" rel="me noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/REPLACE-ME/" rel="me">LinkedIn</a>
         </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="section" id="about">
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap narrow">
-        <h2>About</h2>
+        <h2 id="about-title">About</h2>
         <!-- PLACEHOLDER: written from the role description; adjust to your own words -->
         <p>
           I work in Corporate IT with end-to-end responsibility for the PLM and CAD domain. I look at it
@@ -80,9 +82,9 @@
     </section>
 
     <!-- FOCUS AREAS -->
-    <section class="section alt" id="focus">
+    <section class="section alt" id="focus" aria-labelledby="focus-title">
       <div class="wrap">
-        <h2>Focus areas</h2>
+        <h2 id="focus-title">Focus areas</h2>
         <div class="grid">
           <article class="card">
             <h3>PLM &amp; CAD architecture</h3>
@@ -113,9 +115,9 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section class="section" id="experience">
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap narrow">
-        <h2>Experience</h2>
+        <h2 id="experience-title">Experience</h2>
         <!-- PLACEHOLDER: company names, dates and details to be replaced with real CV / LinkedIn text -->
         <ol class="timeline">
           <li>
@@ -139,15 +141,15 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="section contact" id="contact">
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap narrow center">
-        <h2>Contact</h2>
+        <h2 id="contact-title">Contact</h2>
         <p>Happy to talk about PLM, CAD, engineering IT and enterprise architecture.</p>
         <p class="contact-links">
           <a href="mailto:alexandru@vasiliu.ch">alexandru@vasiliu.ch</a>
           <span aria-hidden="true">·</span>
           <!-- TODO: replace with the real LinkedIn profile URL -->
-          <a href="https://www.linkedin.com/in/REPLACE-ME/" rel="me noopener">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/REPLACE-ME/" rel="me">LinkedIn</a>
         </p>
         <p class="muted">Ticino, Switzerland</p>
       </div>

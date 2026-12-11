@@ -108,12 +108,8 @@ p { margin: 0 0 1em; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
 .card p { margin: 0; color: var(--muted); font-size: .97rem; }
 
-.timeline { list-style: none; padding: 0; margin: 12px 0 0; }
-.timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
-.timeline li:last-child { border-bottom: 1px solid var(--line); }
-.when { color: var(--muted); font-size: .92rem; padding-top: 3px; }
-.org { color: var(--muted); margin-top: -.3em; }
-.what p:last-child { margin-bottom: 0; }
+.tags { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.tags li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .93rem; background: var(--bg-alt); }
 
 .contact { background: var(--bg-alt); }
 .contact-links { font-size: 1.15rem; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
@@ -130,5 +126,4 @@ p { margin: 0 0 1em; }
   .brand span { display: none; }
   .hero { padding: 72px 0 80px; }
   .section { padding: 64px 0; }
-  .timeline li { grid-template-columns: 1fr; gap: 4px; }
 }

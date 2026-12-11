@@ -13,7 +13,7 @@ Personal website of Alexandru Vasiliu, Domain Architect PLM & CAD. Served by Git
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The page: hero, about, focus areas, experience, contact |
+| `index.html` | The page: hero, about, what I do, expertise, contact |
 | `404.html` | Page shown by GitHub Pages for any unknown URL |
 | `assets/styles.css` | All styling; brand tokens in `:root` |
 | `assets/fonts/` | Jost (headings) and Inter (body), variable WOFF2, SIL Open Font License (`OFL-*.txt`) |
@@ -30,6 +30,15 @@ Paths in `index.html` are relative so the page also works in a local preview; `4
 1. Edit `index.html` (on GitHub: open the file, click the pencil icon).
 2. Commit to a branch and open a pull request, or commit directly to `main` for small text changes.
 3. GitHub Pages publishes `main` within a minute or two.
+
+### Adding the LinkedIn link later
+
+Add the button next to "Get in touch" in the hero and the link next to the email in Contact:
+
+```html
+<a class="btn btn-ghost" href="https://www.linkedin.com/in/YOUR-ID/" rel="me">LinkedIn</a>   <!-- hero -->
+<a href="https://www.linkedin.com/in/YOUR-ID/" rel="me">LinkedIn</a>                          <!-- contact -->
+```
 
 Brand changes (colours, spacing, fonts) go in the `:root` block of `assets/styles.css`, not in individual rules.
 

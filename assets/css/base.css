@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base: reset, typography, layout, header, footer, page modes.
+   Base: reset, typography, layout, header, footer.
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -24,10 +24,9 @@ img, svg, canvas { display: block; max-width: 100%; }
 a { color: var(--link); text-underline-offset: .18em; }
 button { font: inherit; color: inherit; }
 
-h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 500; color: var(--heading); line-height: 1.2; margin: 0 0 .5em; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 500; color: var(--heading); line-height: 1.2; margin: 0 0 .5em; }
 h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); }
 h3 { font-size: 1.3rem; }
-h4 { font-size: 1.1rem; }
 p  { margin: 0 0 1em; }
 
 .wrap   { width: min(1120px, 100% - 40px); margin-inline: auto; }
@@ -45,8 +44,6 @@ p  { margin: 0 0 1em; }
 .skip-link:focus { top: 12px; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-/* Headings receive focus from the router so screen readers announce the new view; no ring for that. */
-[tabindex="-1"]:focus { outline: none; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -73,8 +70,7 @@ p  { margin: 0 0 1em; }
   background: var(--area, var(--link)); border-radius: 2px;
   transform: scaleX(0); transition: transform .25s var(--ease);
 }
-.site-nav a:hover::after,
-.site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.site-nav a:hover::after { transform: scaleX(1); }
 
 .theme-toggle {
   display: grid; place-items: center; width: 40px; height: 40px; flex: none;
@@ -85,31 +81,12 @@ p  { margin: 0 0 1em; }
 .theme-toggle[data-current="light"] .icon-sun { display: none; }
 .theme-toggle[hidden] { display: none; }
 
-/* ---------- Sections ---------- */
-.section { padding: clamp(64px, 10vw, 104px) 0; }
-
-.about .lead { margin-bottom: 1.6em; }
-.area-summary { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.area-summary a {
-  display: flex; gap: 14px; align-items: baseline; padding: 14px 18px;
-  border: 1px solid var(--line); border-left: 4px solid var(--area); border-radius: var(--radius-sm);
-  background: var(--surface); color: var(--text); text-decoration: none;
-  transition: transform .2s var(--ease), border-color .2s;
-}
-.area-summary a:hover { transform: translateX(4px); border-color: var(--area); }
-.area-summary strong { min-width: 6.5em; font-family: var(--font-head); font-weight: 500; color: var(--area); }
-
-.contact { background: var(--surface-2); }
-.contact-email { font-size: 1.25rem; }
+/* ---------- Sections (section-specific styles live in sections.css) ---------- */
+.section { position: relative; padding: clamp(64px, 10vw, 104px) 0; }
+.section-header { max-width: 720px; margin-bottom: clamp(28px, 5vw, 48px); }
 
 .site-footer { padding: 28px 0; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); text-align: center; }
 .site-footer p { margin: 0; }
-
-/* ---------- Page modes (set by router.js) ----------
-   Until the router has started (no JavaScript, or a script failed) nothing below applies
-   and the page is one long, readable document. Once it runs, overview and views take turns. */
-[data-router="ready"] [data-view]:not(.is-active) { display: none; }
-[data-router="ready"][data-mode="view"] [data-home] { display: none; }
 
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -122,7 +99,6 @@ p  { margin: 0 0 1em; }
   .header-inner { gap: 14px; }
   .site-nav { gap: 14px; }
   .site-nav a { font-size: .9rem; }
-  .area-summary a { flex-direction: column; gap: 2px; }
 }
 
 @media (max-width: 380px) {

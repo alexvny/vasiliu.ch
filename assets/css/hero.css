@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hero: night (or dawn) sky, name, and the three artefacts Run · Grow · Transform.
+   Hero: night (or dawn) sky, name, and the three constellations Journey · Today · Contact.
    The starfield canvas is optional decoration; the gradient alone works without it.
    ========================================================================== */
 
@@ -8,7 +8,7 @@
   min-height: min(calc(100svh - var(--header-h)), 860px);
   display: grid; align-items: center;
   padding: clamp(56px, 9vw, 96px) 0 clamp(120px, 16vw, 190px);
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 68%, var(--sky-horizon) 100%);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 78%, var(--sky-horizon) 100%);
   color: var(--on-sky);
   text-align: center;
 }
@@ -49,10 +49,11 @@
   transition: transform .35s var(--ease), background-color .35s;
 }
 .artefact:hover { background: var(--on-sky-hover); transform: translateY(-4px); }
+/* The page focus colour is too close to the sky; use white on it. */
+.hero :focus-visible { outline-color: var(--on-sky); }
 
-.artefact-emblem,
-.view-emblem { overflow: visible; }
 .artefact-emblem {
+  overflow: visible;
   color: var(--area-glow); /* the <symbol> paints with currentColor */
   width: clamp(64px, 16vw, 104px); height: auto; margin-bottom: 8px;
   filter: drop-shadow(0 0 6px var(--area-glow)) drop-shadow(0 0 18px color-mix(in srgb, var(--area-glow) 55%, transparent));
@@ -85,15 +86,3 @@
   stroke-linejoin: round; stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
-
-/* ---------- Zoom into an area (View Transitions API, where supported) ----------
-   The clicked artefact's emblem morphs into the emblem at the top of its view. */
-.artefact[data-area="run"] .artefact-emblem,             #run .view-emblem       { view-transition-name: emblem-run; }
-.artefact[data-area="grow"] .artefact-emblem,            #grow .view-emblem      { view-transition-name: emblem-grow; }
-.artefact[data-area="transform"] .artefact-emblem,       #transform .view-emblem { view-transition-name: emblem-transform; }
-
-::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--ease); }
-::view-transition-old(root) { animation: .35s var(--ease) both fade-out; }
-::view-transition-new(root) { animation: .45s var(--ease) both zoom-in; }
-@keyframes fade-out { to { opacity: 0; } }
-@keyframes zoom-in  { from { opacity: 0; transform: scale(.97); } }

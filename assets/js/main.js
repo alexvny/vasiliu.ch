@@ -3,10 +3,8 @@
  * if one fails or is missing, the content stays readable.
  */
 import { initThemeToggle } from "./theme.js";
-import { initRouter } from "./router.js";
 import { initSky } from "./sky.js";
-import { initDomainMaps } from "./domain-map.js";
-import { initCompares } from "./compare.js";
+import { initJourneys } from "./journey.js";
 
 /** Runs one feature; a failure is logged and the rest of the page keeps working. */
 function start(name, init) {
@@ -18,7 +16,5 @@ function start(name, init) {
 }
 
 start("theme", () => initThemeToggle(document.querySelector("[data-theme-toggle]")));
-start("domain map", initDomainMaps);
-start("before/after", initCompares);
-start("router", initRouter);
-start("sky", () => initSky(document.querySelector("[data-sky]")));
+start("journey", initJourneys);
+start("sky", () => document.querySelectorAll("[data-sky]").forEach(initSky));

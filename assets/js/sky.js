@@ -1,8 +1,10 @@
 /**
- * Starfield for the hero sky, drawn on a <canvas>.
+ * Starfield canvases (hero and Journey).
  * - Star colour comes from the canvas's CSS `color` (--star), so it follows the theme.
  * - Twinkles only when motion is allowed, the hero is on screen and the tab is visible.
  * - Star positions come from a seeded generator, so the sky looks the same on every visit.
+ * Options on the canvas: data-sky-density (0–1, default 1) and data-sky-height
+ * (share of the height that gets stars, default 0.82 to keep the horizon clear).
  */
 import { currentTheme } from "./theme.js";
 import { prefersReducedMotion, onMotionPreferenceChange } from "./motion.js";
@@ -11,6 +13,7 @@ const SEED = 20261211;
 const PIXELS_PER_STAR = 2600;
 const MAX_STARS = 420;
 const LIGHT_THEME_DENSITY = 0.35; // dawn: fewer, fainter stars
+const DEFAULT_STAR_HEIGHT = 0.82;
 
 /** Small deterministic pseudo-random generator (mulberry32). */
 function seededRandom(seed) {
@@ -45,11 +48,12 @@ export function initSky(canvas) {
 
     starColour = getComputedStyle(canvas).color;
     const random = seededRandom(SEED);
-    const density = currentTheme() === "light" ? LIGHT_THEME_DENSITY : 1;
+    const density = (currentTheme() === "light" ? LIGHT_THEME_DENSITY : 1) * (Number(canvas.dataset.skyDensity) || 1);
+    const starHeight = Number(canvas.dataset.skyHeight) || DEFAULT_STAR_HEIGHT;
     const count = Math.round(Math.min(MAX_STARS, (width * height) / PIXELS_PER_STAR) * density);
     stars = Array.from({ length: count }, () => ({
       x: random() * width,
-      y: random() * height * 0.82, // keep the horizon clear
+      y: random() * height * starHeight,
       radius: random() * 1.1 + 0.3,
       brightness: random() * 0.6 + 0.35,
       speed: random() * 0.0016 + 0.0004,

@@ -54,18 +54,19 @@
   --sky-mid:     light-dark(#44678f, #16263f);
   --sky-horizon: light-dark(#d9a98f, #2f5478);
   --star:        light-dark(rgb(255 255 255 / .55), #ffffff);
+  --star-faint:  light-dark(rgb(22 38 63 / .22), rgb(255 255 255 / .5));
   --on-sky:       #ffffff;
   --on-sky-muted: light-dark(#f1f5fa, #c3d1e3);
   --on-sky-hover: rgb(255 255 255 / .06);
   --on-sky-shadow: 0 2px 24px rgb(5 11 23 / .35);
 
   /* Area colours: --*-ink for text on page surfaces (WCAG AA), --*-glow for use on the sky */
-  --run-ink:        light-dark(#0f766e, #2dd4bf);
-  --grow-ink:       light-dark(#a14a06, #fbbf24);
-  --transform-ink:  light-dark(#6d28d9, #b9a2fb);
-  --run-glow:       #5eead4;
-  --grow-glow:      #fcd34d;
-  --transform-glow: #c4b5fd;
+  --today-ink:      light-dark(#0f766e, #2dd4bf);
+  --journey-ink:    light-dark(#a14a06, #fbbf24);
+  --contact-ink:    light-dark(#6d28d9, #b9a2fb);
+  --today-glow:     #5eead4;
+  --journey-glow:   #fcd34d;
+  --contact-glow:   #c4b5fd;
 
   /* Shape and rhythm */
   --radius: 16px;
@@ -77,7 +78,6 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"]  { color-scheme: dark; }
 
-/* Any element (or its descendants) tagged with data-area gets --area and --area-glow. */
 /* Fallback for browsers without light-dark() (before Safari 17.5 / Chrome 123):
    they get the light theme. Keep these in step with the light values above. */
 @supports not (color: light-dark(#000, #fff)) {
@@ -86,11 +86,12 @@
     --text: #26324a; --heading: #16263f; --muted: #56637a; --line: #dbe2ec;
     --link: #2f5478; --focus: #2f5478;
     --sky-top: #22406a; --sky-mid: #44678f; --sky-horizon: #d9a98f;
-    --star: rgb(255 255 255 / .55); --on-sky-muted: #f1f5fa;
-    --run-ink: #0f766e; --grow-ink: #a14a06; --transform-ink: #6d28d9;
+    --star: rgb(255 255 255 / .55); --star-faint: rgb(22 38 63 / .22); --on-sky-muted: #f1f5fa;
+    --today-ink: #0f766e; --journey-ink: #a14a06; --contact-ink: #6d28d9;
   }
 }
 
-[data-area="run"]       { --area: var(--run-ink);       --area-glow: var(--run-glow); }
-[data-area="grow"]      { --area: var(--grow-ink);      --area-glow: var(--grow-glow); }
-[data-area="transform"] { --area: var(--transform-ink); --area-glow: var(--transform-glow); }
+/* Any element (or its descendants) tagged with data-area gets --area and --area-glow. */
+[data-area="journey"] { --area: var(--journey-ink); --area-glow: var(--journey-glow); }
+[data-area="today"]   { --area: var(--today-ink);   --area-glow: var(--today-glow); }
+[data-area="contact"] { --area: var(--contact-ink); --area-glow: var(--contact-glow); }
